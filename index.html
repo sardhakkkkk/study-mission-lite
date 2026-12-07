@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#f5f7fb">
+    <title>Study Mission Lite</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="script.js" defer></script>
+  </head>
+  <body>
+    <main class="planner">
+      <header class="planner-header">
+        <div class="header-top">
+          <p class="eyebrow">YOUR STUDY PLANNER</p>
+          <button id="theme-toggle" class="theme-toggle" type="button" aria-label="Switch to dark mode">
+            <span id="theme-icon" aria-hidden="true">🌙</span>
+            <span id="theme-label">Dark mode</span>
+          </button>
+          <p id="theme-storage-message" class="theme-storage-message" role="status" aria-live="polite"></p>
+        </div>
+        <h1>Study Mission Lite</h1>
+        <p class="intro">One step at a time. Keep your next mission in sight.</p>
+        <section class="streak-card" aria-label="Daily study streak" aria-live="polite">
+          <div class="streak-icon" aria-hidden="true">🔥</div>
+          <div class="streak-details">
+            <p class="streak-label">DAILY STREAK</p>
+            <p class="streak-count"><span id="streak-count">0</span> <span id="streak-unit">days</span></p>
+            <p id="streak-message" class="streak-message">Open the app daily to keep your streak glowing!</p>
+            <p class="streak-best">Personal best: <span id="streak-best">0</span> <span id="streak-best-unit">days</span></p>
+            <p id="streak-storage-message" class="streak-storage-message" role="status" aria-live="polite"></p>
+          </div>
+        </section>
+        <section class="streak-calendar" aria-labelledby="streak-calendar-heading">
+          <div class="streak-calendar-heading">
+            <h2 id="streak-calendar-heading">Study calendar</h2>
+            <p id="streak-calendar-month" class="streak-calendar-month"></p>
+          </div>
+          <div class="streak-calendar-weekdays" aria-hidden="true">
+            <span>Su</span><span>Mo</span><span>Tu</span><span>We</span><span>Th</span><span>Fr</span><span>Sa</span>
+          </div>
+          <ol id="streak-calendar-days" class="streak-calendar-days"></ol>
+          <p class="streak-calendar-legend"><span aria-hidden="true"></span> Days you used the app</p>
+        </section>
+      </header>
+
+      <section class="task-panel" aria-labelledby="add-task-heading">
+        <h2 id="add-task-heading">Add a task</h2>
+        <form id="task-form">
+          <div class="form-fields">
+            <label class="field" for="task-name">
+              <span>Task name</span>
+              <input
+                id="task-name"
+                name="taskName"
+                type="text"
+                placeholder="e.g. Review biology notes"
+                autocomplete="off"
+              >
+            </label>
+            <label class="field" for="task-due-date">
+              <span>Due date</span>
+              <input id="task-due-date" name="dueDate" type="date">
+            </label>
+          </div>
+          <button type="submit">Add task</button>
+        </form>
+        <p id="storage-message" class="storage-message" role="status" aria-live="polite"></p>
+      </section>
+
+      <section class="tasks-section" aria-labelledby="tasks-heading">
+        <div class="tasks-heading">
+          <h2 id="tasks-heading">Your tasks</h2>
+          <p id="completion-count" class="completion-count">0 of 0 done</p>
+        </div>
+        <ul id="task-list" class="task-list" aria-live="polite"></ul>
+        <p id="empty-state" class="empty-state">No tasks yet. Add one above to get started.</p>
+      </section>
+    </main>
+  </body>
+</html>
